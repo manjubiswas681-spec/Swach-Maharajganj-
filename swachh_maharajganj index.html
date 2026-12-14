@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>स्वच्छ महाराजगंज | Swachh Maharajganj - Uttar Pradesh</title>
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sbm-saffron: #FF671F;
+      --sbm-blue: #063970;
+      --sbm-navy: #0A2540;
+      --sbm-green: #1E824C;
+      --secondary: #1E824C;
+      --sbm-light-green: #E8F5E9;
+      --sbm-orange-light: #FFF4EE;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==================== 2.5-SECOND SPLASH SCREEN ==================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 55%, #E8F5E9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splashScreen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-tricolor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(to right, #FF671F 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #046A38 66.6%);
+    }
+
+    .splash-logo {
+      width: min(55vw, 220px);
+      height: min(55vw, 220px);
+      margin-bottom: 18px;
+      animation: splashZoom 0.8s ease-out;
+    }
+
+    .splash-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--sbm-blue);
+      margin-bottom: 10px;
+      animation: splashSlideUp 0.8s ease-out;
+    }
+
+    .splash-slogan {
+      max-width: 560px;
+      background: rgba(6, 57, 112, 0.94);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border-left: 5px solid var(--sbm-saffron);
+      box-shadow: var(--card-shadow);
+      animation: splashSlideUp 0.95s ease-out;
+    }
+
+    .splash-slogan p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #FFB07C;
+      margin-bottom: 4px;
+    }
+
+    .splash-slogan span {
+      display: block;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    @keyframes splashZoom {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes splashSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Simple, Clean Full-Page Background Logo Watermark */
+    .bg-logo-watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-logo-watermark svg {
+      width: min(74vw, 560px);
+      height: min(74vw, 560px);
+      opacity: 0.16;
+    }
+
+    /* Top Tricolor Strip */
+    .top-tricolor-bar {
+      height: 5px;
+      background: linear-gradient(to right, #FF671F 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #046A38 66.6%);
+      width: 100%;
+      position: relative;
+      z-index: 1001;
+    }
+
+    /* Main Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border-bottom: 3px solid var(--sbm-blue);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--sbm-blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-logo-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      background: var(--sbm-saffron);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Top Navigation Options (Visible after login) */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill:hover {
+      background: #E2E8F0;
+      color: var(--sbm-blue);
+    }
+
+    .nav-pill.active {
+      background: var(--sbm-blue);
+      color: #FFFFFF;
+    }
+
+    .logout-btn {
+      display: none;
+      background: #EF4444;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #DC2626;
+    }
+
+    /* Main Container & Screens */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 20px 80px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #E2E8F0;
+    }
+
+    .card h2 {
+      color: var(--sbm-blue);
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .en-sub {
+      display: block;
+      font-size: 0.86rem;
+      color: #64748B;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    /* Login Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--sbm-blue);
+      color: #FFFFFF;
+    }
+
+    .login-method {
+      display: none;
+    }
+
+    .login-method.active {
+      display: block;
+    }
+
+    /* Form Controls */
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    input[type="email"],
+    input[type="tel"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sbm-blue);
+    }
+
+    /* Mobile-Friendly Gallery & Camera Picker Buttons */
+    .hidden-file-input {
+      display: none;
+    }
+
+    .media-picker-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .media-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px dashed var(--sbm-blue);
+      background: #EFF6FF;
+      color: var(--sbm-blue);
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .media-btn:hover {
+      background: #DBEAFE;
+      transform: translateY(-1px);
+    }
+
+    .media-btn.camera-btn {
+      border-color: var(--sbm-green);
+      background: var(--sbm-light-green);
+      color: #14532D;
+    }
+
+    .media-btn.camera-btn:hover {
+      background: #DCFCE7;
+    }
+
+    .selected-file-badge {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--sbm-green);
+      font-weight: 600;
+      margin-bottom: 12px;
+      background: var(--sbm-light-green);
+      padding: 6px 12px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    /* Live Camera Modal (Fallback if native camera picker doesn't open) */
+    .camera-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 37, 64, 0.92);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .camera-modal.active {
+      display: flex;
+    }
+
+    .camera-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .camera-box video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 10px;
+      background: #000000;
+      margin-bottom: 14px;
+      object-fit: cover;
+    }
+
+    .camera-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--sbm-saffron);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #E05310;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--sbm-blue);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sbm-navy);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--sbm-blue);
+      border: 1.5px solid var(--sbm-blue);
+    }
+
+    .btn-outline:hover {
+      background: #EFF6FF;
+    }
+
+    .btn-reset {
+      background: #475569;
+    }
+
+    .btn-reset:hover {
+      background: #334155;
+    }
+
+    /* QR Box */
+    .qr-box {
+      text-align: center;
+      padding: 18px;
+      background: rgba(248, 250, 252, 0.92);
+      border: 1.5px dashed var(--border-color);
+      border-radius: 12px;
+    }
+
+    /* Homepage Slogans & Developers */
+    .slogan-box {
+      background: linear-gradient(135deg, rgba(6, 57, 112, 0.92), rgba(10, 37, 64, 0.95));
+      color: #FFFFFF;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      border-left: 6px solid var(--sbm-saffron);
+      box-shadow: var(--card-shadow);
+    }
+
+    .slogan-box h3 {
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+      color: #FFB07C;
+    }
+
+    .slogan-list {
+      padding-left: 20px;
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    .slogan-list li {
+      margin-bottom: 8px;
+    }
+
+    .slogan-list li span {
+      display: block;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+    }
+
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .dev-card {
+      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dev-avatar {
+      width: 54px;
+      height: 54px;
+      background: var(--sbm-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .dev-card h4 {
+      color: var(--sbm-blue);
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+
+    /* About Benefits Grid & Guidelines Steps */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .benefit-item {
+      background: rgba(248, 250, 252, 0.92);
+      border-left: 4px solid var(--sbm-green);
+      border-top: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .benefit-item h4 {
+      color: var(--sbm-blue);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .benefit-item p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(248, 250, 252, 0.92);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .step-number {
+      min-width: 34px;
+      height: 34px;
+      background: var(--sbm-saffron);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .step-content h4 {
+      color: var(--sbm-blue);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    /* Report & Feedback Helpers */
+    .preview-img {
+      display: none;
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .alert-success {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--sbm-light-green);
+      border-left: 5px solid var(--sbm-green);
+      color: #14532D;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Printable / Downloadable Receipt Box */
+    .receipt-box {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--sbm-blue);
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--text-dark);
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-title {
+      font-weight: 800;
+      color: var(--sbm-blue);
+      font-size: 1rem;
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .receipt-field strong {
+      color: var(--sbm-navy);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Saved Reports List in Local Storage */
+    .saved-reports-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .saved-item {
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--sbm-blue);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .saved-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ticket-pill {
+      background: var(--sbm-blue);
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .category-pill {
+      background: var(--sbm-orange-light);
+      color: #9A3412;
+      border: 1px solid #FDBA74;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Emergency / Municipal Helpline Quick Card */
+    .helpline-card {
+      background: linear-gradient(135deg, #FFF4EE 0%, #FFFFFF 100%);
+      border: 1.5px solid #FDBA74;
+      border-left: 6px solid var(--sbm-saffron);
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .helpline-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .helpline-item h4 {
+      color: var(--sbm-blue);
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .helpline-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--sbm-green);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .helpline-num:hover {
+      text-decoration: underline;
+    }
+
+    .helpline-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0 !important;
+    }
+
+    /* Floating Next Button */
+    .next-corner-btn {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--sbm-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(30, 130, 76, 0.35);
+      cursor: pointer;
+      z-index: 999;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .next-corner-btn:hover {
+      background: #166534;
+      transform: translateY(-2px);
+    }
+
+    /* Print Styles for Clean Complaint Receipt */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableReceiptArea, #printableReceiptArea * {
+        visibility: visible;
+      }
+      #printableReceiptArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        border: 2px solid #063970;
+        background: #FFFFFF;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 2.5-SECOND SPLASH SCREEN (LOGO + SLOGAN) ==================== -->
+  <div id="splashScreen">
+    <div class="splash-tricolor"></div>
+    <svg class="splash-logo" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="splashTopArc" d="M 75,250 A 175,175 0 1,1 425,250" />
+        <path id="splashBottomArc" d="M 425,250 A 175,175 0 1,1 75,250" />
+      </defs>
+      <circle cx="250" cy="250" r="230" fill="#FFFFFF" stroke="#063970" stroke-width="10" />
+      <circle cx="250" cy="250" r="216" fill="none" stroke="#FF671F" stroke-width="4" stroke-dasharray="680 680" stroke-dashoffset="0" />
+      <circle cx="250" cy="250" r="216" fill="none" stroke="#1E824C" stroke-width="4" stroke-dasharray="680 680" stroke-dashoffset="-680" />
+      <circle cx="250" cy="250" r="150" fill="none" stroke="#063970" stroke-width="3.5" />
+
+      <text fill="#063970" font-size="31" font-weight="800" letter-spacing="2">
+        <textPath href="#splashTopArc" startOffset="50%" text-anchor="middle">स्वच्छ महाराजगंज</textPath>
+      </text>
+      <text fill="#063970" font-size="23" font-weight="800" letter-spacing="2.5">
+        <textPath href="#splashBottomArc" startOffset="50%" text-anchor="middle">SWACHH MAHARAJGANJ</textPath>
+      </text>
+
+      <polygon points="56,242 59,249 66,249 60,253 62,260 56,256 50,260 52,253 46,249 53,249" fill="#FF671F" />
+      <polygon points="444,242 447,249 454,249 448,253 450,260 444,256 438,260 440,253 434,249 441,249" fill="#1E824C" />
+
+      <rect x="155" y="140" width="190" height="28" rx="6" fill="#FFF4EE" stroke="#FF671F" stroke-width="2" />
+      <text x="250" y="159" text-anchor="middle" fill="#063970" font-size="13" font-weight="700">उत्तर प्रदेश • UTTAR PRADESH</text>
+
+      <!-- Gandhi Spectacles -->
+      <circle cx="205" cy="242" r="34" fill="none" stroke="#063970" stroke-width="6" />
+      <circle cx="295" cy="242" r="34" fill="none" stroke="#063970" stroke-width="6" />
+      <path d="M 239,240 Q 250,232 261,240" fill="none" stroke="#063970" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 171,240 L 154,234" fill="none" stroke="#063970" stroke-width="5" stroke-linecap="round" />
+      <path d="M 329,240 L 346,234" fill="none" stroke="#063970" stroke-width="5" stroke-linecap="round" />
+
+      <!-- Broom & Green Leaf -->
+      <line x1="215" y1="295" x2="292" y2="255" stroke="#FF671F" stroke-width="5" stroke-linecap="round" />
+      <path d="M 212,296 L 185,305 L 195,322 L 218,303 Z" fill="#FFF4EE" stroke="#FF671F" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 250,322 C 250,308 263,302 272,304 C 270,315 260,322 250,322 Z" fill="#1E824C" />
+      <path d="M 250,322 C 250,308 237,302 228,304 C 230,315 240,322 250,322 Z" fill="#1E824C" />
+
+      <text x="250" y="355" text-anchor="middle" fill="#1E824C" font-size="13.5" font-weight="700">स्वच्छ भारत मिशन (ग्रामीण)</text>
+    </svg>
+
+    <div class="splash-title">स्वच्छ महाराजगंज | Swachh Maharajganj</div>
+    <div class="splash-slogan">
+      <p>"स्वच्छ महाराजगंज, हरा-भरा महाराजगंज — हमारा गौरव, हमारी ज़िम्मेदारी!"</p>
+      <span>"Clean Maharajganj, Green Maharajganj — Our Pride, Our Responsibility!"</span>
+    </div>
+  </div>
+
+  <!-- Simple Clean Logo Watermark Across All Pages -->
+  <div class="bg-logo-watermark" aria-hidden="true">
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="topArc" d="M 75,250 A 175,175 0 1,1 425,250" />
+        <path id="bottomArc" d="M 425,250 A 175,175 0 1,1 75,250" />
+      </defs>
+      <circle cx="250" cy="250" r="230" fill="none" stroke="#64748B" stroke-width="8" />
+      <circle cx="250" cy="250" r="218" fill="none" stroke="#64748B" stroke-width="2.5" />
+      <circle cx="250" cy="250" r="150" fill="none" stroke="#64748B" stroke-width="3" />
+
+      <text fill="#475569" font-size="31" font-weight="700" letter-spacing="2">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">स्वच्छ महाराजगंज</textPath>
+      </text>
+      <text fill="#475569" font-size="23" font-weight="700" letter-spacing="2.5">
+        <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SWACHH MAHARAJGANJ</textPath>
+      </text>
+
+      <polygon points="56,242 59,249 66,249 60,253 62,260 56,256 50,260 52,253 46,249 53,249" fill="#64748B" />
+      <polygon points="444,242 447,249 454,249 448,253 450,260 444,256 438,260 440,253 434,249 441,249" fill="#64748B" />
+
+      <rect x="155" y="140" width="190" height="28" rx="6" fill="none" stroke="#64748B" stroke-width="2.5" />
+      <text x="250" y="159" text-anchor="middle" fill="#475569" font-size="13" font-weight="700">उत्तर प्रदेश • UTTAR PRADESH</text>
+
+      <circle cx="205" cy="242" r="34" fill="none" stroke="#475569" stroke-width="5.5" />
+      <circle cx="295" cy="242" r="34" fill="none" stroke="#475569" stroke-width="5.5" />
+      <path d="M 239,240 Q 250,232 261,240" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+      <path d="M 171,240 L 154,234" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 329,240 L 346,234" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+
+      <line x1="215" y1="295" x2="292" y2="255" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 212,296 L 185,305 L 195,322 L 218,303 Z" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 250,322 C 250,308 263,302 272,304 C 270,315 260,322 250,322 Z" fill="#64748B" />
+      <path d="M 250,322 C 250,308 237,302 228,304 C 230,315 240,322 250,322 Z" fill="#64748B" />
+
+      <text x="250" y="355" text-anchor="middle" fill="#475569" font-size="13" font-weight="600">स्वच्छ भारत मिशन (ग्रामीण)</text>
+    </svg>
+  </div>
+
+  <div class="top-tricolor-bar"></div>
+
+  <!-- TOP HEADER WITH LOGO & HOMEPAGE OPTIONS -->
+  <header>
+    <h1>
+      <svg class="header-logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#063970" stroke-width="5" />
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#FF671F" stroke-width="2.5" stroke-dasharray="126 126" stroke-dashoffset="0" />
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#1E824C" stroke-width="2.5" stroke-dasharray="126 126" stroke-dashoffset="-126" />
+        <circle cx="34" cy="48" r="12" fill="none" stroke="#063970" stroke-width="3.5" />
+        <circle cx="66" cy="48" r="12" fill="none" stroke="#063970" stroke-width="3.5" />
+        <path d="M 46,47 Q 50,43 54,47" fill="none" stroke="#063970" stroke-width="3" />
+        <path d="M 50,74 C 50,65 59,61 65,63 C 63,70 57,74 50,74 Z" fill="#1E824C" />
+        <path d="M 50,74 C 50,65 41,61 35,63 C 37,70 43,74 50,74 Z" fill="#1E824C" />
+      </svg>
+      स्वच्छ महाराजगंज | Swachh Maharajganj
+      <span class="badge">Prototype</span>
+    </h1>
+    <div class="header-right">
+      <nav id="topNav" class="top-nav">
+        <button id="nav-home" class="nav-pill active" onclick="goToHome()">
+          <i class="fas fa-home"></i> होम (Home)
+        </button>
+        <button id="nav-about" class="nav-pill" onclick="goToAbout()">
+          <i class="fas fa-info-circle"></i> हमारे बारे में (About)
+        </button>
+        <button id="nav-guidelines" class="nav-pill" onclick="goToGuidelines()">
+          <i class="fas fa-list-ol"></i> दिशानिर्देश (Guidelines)
+        </button>
+      </nav>
+      <button id="logoutBtn" class="logout-btn" onclick="logout()">लॉगआउट (Logout)</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ==================== SCREEN 1: LOGIN ==================== -->
+    <div id="loginScreen" class="screen active">
+      <div class="card">
+        <h2>नागरिक लॉगिन (Citizen Login)</h2>
+        <p>
+          <strong>स्वच्छ महाराजगंज</strong> में आपका स्वागत है। अपने शहर को साफ रखने और कचरे की शिकायत दर्ज करने के लिए अपने जीमेल (Gmail), मोबाइल नंबर या वेबसाइट QR कोड से लॉगिन करें।
+          <span class="en-sub">Welcome to Swachh Maharajganj. Sign in using your Gmail, Phone Number, or Website QR Code to report garbage and keep our city clean.</span>
+        </p>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('gmail', this)">जीमेल (Gmail)</button>
+          <button class="tab-btn" onclick="switchTab('phone', this)">मोबाइल नंबर (Phone)</button>
+          <button class="tab-btn" onclick="switchTab('qr', this)">QR कोड (QR Code)</button>
+        </div>
+
+        <!-- Gmail Method -->
+        <div id="tab-gmail" class="login-method active">
+          <label>अपना जीमेल पता दर्ज करें (Enter your Gmail Address)</label>
+          <input type="email" id="gmailInput" placeholder="example@gmail.com" />
+          <button class="btn" onclick="handleLogin('Gmail')">जीमेल से लॉगिन करें (Login with Gmail)</button>
+        </div>
+
+        <!-- Phone Method -->
+        <div id="tab-phone" class="login-method">
+          <label>अपना 10-अंकों का मोबाइल नंबर दर्ज करें (Enter 10-Digit Mobile Number)</label>
+          <input type="tel" id="phoneInput" placeholder="9876543210" maxlength="10" />
+          <button class="btn" onclick="handleLogin('Phone')">OTP भेजें और लॉगिन करें (Send OTP &amp; Login)</button>
+        </div>
+
+        <!-- QR Code Method -->
+        <div id="tab-qr" class="login-method">
+          <div class="qr-box">
+            <p><strong>आधिकारिक स्वच्छ महाराजगंज QR कोड स्कैन करें</strong><span class="en-sub">Scan Official Swachh Maharajganj QR Code</span></p>
+            <svg width="140" height="140" viewBox="0 0 100 100" style="margin:10px auto; display:block; background:white; padding:8px; border:1px solid #ccc;">
+              <rect x="10" y="10" width="25" height="25" fill="#000"/>
+              <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+              <rect x="18" y="18" width="9" height="9" fill="#000"/>
+              <rect x="65" y="10" width="25" height="25" fill="#000"/>
+              <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+              <rect x="73" y="18" width="9" height="9" fill="#000"/>
+              <rect x="10" y="65" width="25" height="25" fill="#000"/>
+              <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+              <rect x="18" y="73" width="9" height="9" fill="#000"/>
+              <rect x="42" y="15" width="12" height="12" fill="#000"/>
+              <rect x="42" y="42" width="16" height="16" fill="#1b7a3d"/>
+              <rect x="65" y="45" width="10" height="25" fill="#000"/>
+              <rect x="45" y="70" width="20" height="15" fill="#000"/>
+            </svg>
+            <p style="font-size: 0.9rem;">डेमो के लिए नीचे दिए गए बटन पर क्लिक करें (Click below to simulate QR scan login).</p>
+            <button class="btn" onclick="handleLogin('QR Code')">QR स्कैन करें और लॉगिन करें (Simulate QR Scan)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: HOMEPAGE (SLOGANS + 4 DEVELOPERS) ==================== -->
+    <div id="homeScreen" class="screen">
+      <div class="slogan-box">
+        <h3>📢 स्वच्छता के नारे — स्वच्छ महाराजगंज (Cleanliness Slogans)</h3>
+        <ul class="slogan-list">
+          <li>
+            "स्वच्छ महाराजगंज, हरा-भरा महाराजगंज — हमारा गौरव, हमारी ज़िम्मेदारी!"
+            <span>"Clean Maharajganj, Green Maharajganj — Our Pride, Our Responsibility!"</span>
+          </li>
+          <li>
+            "सड़क पर कचरा न फैलाएं, महाराजगंज को स्वच्छ और सुंदर बनाएं!"
+            <span>"Don't Litter on the Street, Make Maharajganj Clean and Neat!"</span>
+          </li>
+          <li>
+            "एक कदम स्वच्छता की ओर — स्वस्थ भविष्य की ओर एक बड़ी छलांग।"
+            <span>"One Step Towards Cleanliness, A Giant Leap for a Healthy Future."</span>
+          </li>
+          <li>
+            "स्वच्छता ही सेवा: मिलकर हम बनाएंगे कचरा-मुक्त महाराजगंज जिला।"
+            <span>"Swachhata Hi Seva: Together We Can Build a Garbage-Free District."</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>👨‍💻 वेबसाइट निर्माताओं के बारे में (About the Developers)</h2>
+        <p>
+          यह प्रोटोटाइप <strong>विज्ञान प्रदर्शनी (Science Exhibition)</strong> के लिए बनाया गया है, ताकि महाराजगंज के नागरिक सीधे सरकारी सफाई कर्मचारियों से जुड़ सकें।
+          <span class="en-sub">This prototype was designed and built for the Science Exhibition to connect citizens directly with government sanitation workers in Maharajganj.</span>
+        </p>
+
+        <div class="dev-grid">
+          <div class="dev-card">
+            <div class="dev-avatar">AB</div>
+            <h4>अदीश बिस्वास (Aadish Biswas)</h4>
+            <p style="font-size:0.9rem; margin-bottom:4px;"><strong>डेवलपर 1 • मुख्य लीडर एवं नागरिक समन्वय (Main Leader &amp; Civic Integration)</strong></p>
+            <p style="font-size:0.85rem;">विज्ञान प्रदर्शनी टीम (Science Exhibition Team)</p>
+          </div>
+          <div class="dev-card">
+            <div class="dev-avatar">AP</div>
+            <h4>अभय प्रताप (Abhay Pratap)</h4>
+            <p style="font-size:0.9rem; margin-bottom:4px;"><strong>डेवलपर 2 • मुख्य डिज़ाइनर (Lead Designer &amp; Frontend)</strong></p>
+            <p style="font-size:0.85rem;">विज्ञान प्रदर्शनी टीम (Science Exhibition Team)</p>
+          </div>
+          <div class="dev-card">
+            <div class="dev-avatar">DG</div>
+            <h4>दयाशंकर गुप्त (Dayashankar Gupt)</h4>
+            <p style="font-size:0.9rem; margin-bottom:4px;"><strong>डेवलपर 3 • अनुसंधान एवं योजना (Research &amp; Planning)</strong></p>
+            <p style="font-size:0.85rem;">विज्ञान प्रदर्शनी टीम (Science Exhibition Team)</p>
+          </div>
+          <div class="dev-card">
+            <div class="dev-avatar">AC</div>
+            <h4>आशुतोष चौधरी (Ashutosh Chaudhary)</h4>
+            <p style="font-size:0.9rem; margin-bottom:4px;"><strong>डेवलपर 4 • प्रणाली एवं परीक्षण (System &amp; Testing)</strong></p>
+            <p style="font-size:0.85rem;">विज्ञान प्रदर्शनी टीम (Science Exhibition Team)</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding: 14px; background: #eff6ff; border-radius: 8px; line-height: 1.6;">
+          <strong>यह कैसे काम करता है (How It Works):</strong> ऊपर दिए गए मेनू से <strong>हमारे बारे में (About)</strong> और <strong>दिशानिर्देश (Guidelines)</strong> देखें, या गंदगी की शिकायत दर्ज करने के लिए नीचे दाईं ओर हरे रंग के <strong>आगे बढ़ें (Next ➔)</strong> बटन पर क्लिक करें।
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2B: ABOUT (BENEFITS OF WEBSITE) ==================== -->
+    <div id="aboutScreen" class="screen">
+      <div class="card">
+        <h2>ℹ️ स्वच्छ महाराजगंज और इसके लाभ (About &amp; Benefits)</h2>
+        <p>
+          <strong>स्वच्छ महाराजगंज</strong> स्वच्छ भारत मिशन (ग्रामीण) के अंतर्गत बनाया गया एक डिजिटल माध्यम है, जो पूरे महाराजगंज जिले में कचरे की शिकायत और सफाई व्यवस्था को तेज़ और पारदर्शी बनाता है।
+          <span class="en-sub">Swachh Maharajganj is a citizen-centric digital bridge under Swachh Bharat Mission (Grameen) to make waste reporting fast and transparent across Maharajganj district.</span>
+        </p>
+
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <h4>⚡ तेज़ कचरा शिकायत (Fast Reporting)</h4>
+            <p>नागरिक अपने मोबाइल से 30 सेकंड से भी कम समय में कचरे के ढेर, भरे हुए कूड़ेदान या जाम नालियों की शिकायत दर्ज कर सकते हैं।</p>
+          </div>
+          <div class="benefit-item">
+            <h4>📍 सटीक GPS लोकेशन (Accurate GPS)</h4>
+            <p>एक क्लिक में GPS लोकेशन से वार्ड और स्थान की सही जानकारी मिलती है, जिससे सफाई टीम बिना देरी के सही जगह पहुँचती है।</p>
+          </div>
+          <div class="benefit-item">
+            <h4>📸 फोटो द्वारा पारदर्शिता (Photo Transparency)</h4>
+            <p>सफाई से "पहले" और "बाद" की फोटो अपलोड करने से असली सफाई काम सुनिश्चित होता है और जनता का विश्वास बढ़ता है।</p>
+          </div>
+          <div class="benefit-item">
+            <h4>🏥 स्वस्थ और हरा-भरा शहर (Healthier City)</h4>
+            <p>समय पर कचरा उठने से मच्छर, बदबू और जलभराव की समस्या रुकती है, जिससे सभी के लिए स्वच्छ वातावरण बनता है।</p>
+          </div>
+          <div class="benefit-item">
+            <h4>🤝 नागरिकों की सीधी भागीदारी (Citizen Role)</h4>
+            <p>महाराजगंज के हर निवासी को अपने मोहल्ले और आसपास की स्वच्छता की ज़िम्मेदारी लेने के लिए प्रेरित करता है।</p>
+          </div>
+          <div class="benefit-item">
+            <h4>🎫 तुरंत टिकट नंबर (Instant Ticket ID)</h4>
+            <p>हर शिकायत पर एक विशेष टिकट नंबर (Ticket ID) मिलता है जिससे सफाई कर्मचारियों को काम सौंपा जा सके।</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-secondary" onclick="goToGuidelines()">उपयोग के दिशानिर्देश देखें (Guidelines) ➔</button>
+          <button class="btn" onclick="goToReport()">अभी गंदगी की शिकायत करें (Report Now)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2C: GUIDELINES (STEP-BY-STEP GUIDE) ==================== -->
+    <div id="guidelinesScreen" class="screen">
+      <div class="card">
+        <h2>📋 वेबसाइट उपयोग करने के दिशानिर्देश (Step-by-Step Guidelines)</h2>
+        <p>
+          महाराजगंज में किसी भी गंदे स्थान की शिकायत करने और सफाई की स्थिति जांचने के लिए इन आसान चरणों का पालन करें:
+          <span class="en-sub">Follow these simple steps to report a dirty area in Maharajganj and track its cleanup:</span>
+        </p>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>अपने खाते में लॉगिन करें (Sign In to Your Account)</h4>
+              <p>अपने <strong>जीमेल (Gmail)</strong>, <strong>10-अंकों के मोबाइल नंबर</strong> या आधिकारिक <strong>QR कोड</strong> को स्कैन करके सुरक्षित लॉगिन करें।</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>शिकायत पेज पर जाएं (Go to Garbage Reporting Page)</h4>
+              <p>होमपेज के नीचे दाएं कोने में दिए गए हरे <strong>आगे बढ़ें (Next ➔)</strong> बटन पर क्लिक करें।</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>गैलरी या कैमरे से फोटो चुनें (Choose Photo from Gallery or Camera)</h4>
+              <p>"गंदे स्थान की फोटो चुनें" के नीचे <strong>गैलरी से चुनें (Gallery)</strong> या <strong>फोटो खींचें (Camera)</strong> दबाकर कचरे के ढेर या भरे कूड़ेदान की साफ तस्वीर लगाएं।</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>पता लिखें या "Auto GPS" दबाएं (Add Location or Tap Auto GPS)</h4>
+              <p>महाराजगंज का नजदीकी स्थान लिखें (जैसे: फरेंदा रोड, मुख्य बाज़ार) या <strong>📍 Auto GPS</strong> बटन दबाकर अपने आप लोकेशन जोड़ें।</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>कचरे की श्रेणी व विवरण लिखें और शिकायत भेजें (Select Category, Describe &amp; Submit)</h4>
+              <p>कचरे की श्रेणी और विवरण चुनें/लिखें और <strong>सरकारी सफाई कर्मचारियों को रिपोर्ट भेजें</strong> बटन दबाएं। आप अपनी रसीद प्रिंट या डाउनलोड कर सकते हैं।</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <h4>सफाई के "पहले और अब" का फीडबैक दें (Submit Before &amp; After Feedback)</h4>
+              <p>सफाई टीम द्वारा सफाई करने के बाद, <strong>पहले (Before)</strong> और <strong>अब (Now)</strong> की स्थिति चुनें, सफाई के बाद की फोटो गैलरी/कैमरे से लगाएं और अपनी राय भेजें।</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <button class="btn" onclick="goToReport()">अभी शिकायत दर्ज करें (Start Reporting Now) ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: REPORT & FEEDBACK ==================== -->
+    <div id="reportScreen" class="screen">
+      <button class="btn" style="background:#64748b; margin-bottom:16px; padding:8px 16px;" onclick="goToHome()">← होमपेज पर वापस जाएं (Back to Home)</button>
+
+      <!-- Step 1: Report Dirty Area -->
+      <div class="card">
+        <h2>📸 कचरे / गंदे स्थान की शिकायत करें (Report Garbage)</h2>
+        <p>
+          गैलरी या कैमरे से गंदे स्थान की फोटो चुनें, कचरे की श्रेणी चुनें और पता लिखें। हमारा सिस्टम तुरंत सरकारी सफाई कर्मचारियों को सूचना भेज देगा।
+          <span class="en-sub">Select a photo from Gallery or Camera, pick a waste category, and provide the location to alert sanitation workers.</span>
+        </p>
+
+        <label>1. गंदे स्थान की फोटो चुनें (Select Photo from Gallery or Camera)</label>
+        <input type="file" id="dirtyGalleryInput" class="hidden-file-input" accept="image/*" onchange="previewImage(this, 'dirtyPreview', 'dirtyFileBadge')" />
+        <input type="file" id="dirtyCameraInput" class="hidden-file-input" accept="image/*" capture="environment" onchange="previewImage(this, 'dirtyPreview', 'dirtyFileBadge')" />
+        
+        <div class="media-picker-group">
+          <button type="button" class="media-btn" onclick="openGalleryPicker('dirtyGalleryInput')">
+            <i class="fas fa-images"></i> गैलरी से चुनें (Gallery)
+          </button>
+          <button type="button" class="media-btn camera-btn" onclick="openCameraApp('dirtyCameraInput', 'dirtyPreview', 'dirtyFileBadge')">
+            <i class="fas fa-camera"></i> फोटो खींचें (Camera)
+          </button>
+        </div>
+        <div id="dirtyFileBadge" class="selected-file-badge"></div>
+        <img id="dirtyPreview" class="preview-img" alt="Dirty area preview" />
+
+        <label>2. कचरे की श्रेणी चुनें (Waste Category Selector)</label>
+        <select id="wasteCategorySelect">
+          <option value="गीला घरेलू कचरा (Wet / Organic Waste)">गीला घरेलू कचरा (Wet / Organic Waste)</option>
+          <option value="सूखा व प्लास्टिक कचरा (Dry &amp; Plastic Waste)">सूखा व प्लास्टिक कचरा (Dry &amp; Plastic Waste)</option>
+          <option value="भरा हुआ कूड़ेदान / सड़क का ढेर (Overflowing Bin / Street Pile)">भरा हुआ कूड़ेदान / सड़क का ढेर (Overflowing Bin / Street Pile)</option>
+          <option value="जाम नाली व जलभराव (Blocked Drain / Waterlogging)">जाम नाली व जलभराव (Blocked Drain / Waterlogging)</option>
+          <option value="निर्माण व मलबा कचरा (Construction &amp; Demolition Debris)">निर्माण व मलबा कचरा (Construction &amp; Demolition Debris)</option>
+          <option value="चिकित्सा / संवेदनशील कचरा (Bio-Medical / Sensitive Waste)">चिकित्सा / संवेदनशील कचरा (Bio-Medical / Sensitive Waste)</option>
+        </select>
+
+        <label>3. महाराजगंज में स्थान / नजदीकी पहचान (Area Location / Landmark in Maharajganj)</label>
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <input type="text" id="locationInput" placeholder="उदाहरण: मुख्य बाज़ार के पास, फरेंदा रोड, महाराजगंज" style="margin-bottom:0;" />
+          <button type="button" class="btn btn-secondary" onclick="detectGPS()">📍 Auto GPS</button>
+        </div>
+
+        <label>4. कचरे का विवरण / अतिरिक्त जानकारी (Garbage Description / Details)</label>
+        <textarea id="descInput" rows="2" placeholder="कचरे के बारे में लिखें (जैसे: भरा हुआ कूड़ेदान, प्लास्टिक कचरे का ढेर)..."></textarea>
+
+        <div class="action-row">
+          <button type="button" class="btn" onclick="submitReport()">
+            <i class="fas fa-paper-plane"></i> सरकारी सफाई कर्मचारियों को रिपोर्ट भेजें (Submit Report)
+          </button>
+          <button type="button" class="btn btn-reset" onclick="resetReportForm()">
+            <i class="fas fa-rotate-left"></i> नई शिकायत / रीसेट (Reset / New Report)
+          </button>
+        </div>
+
+        <div id="reportSuccess" class="alert-success">
+          <strong>✅ आपकी शिकायत सफलतापूर्वक दर्ज हो गई है! (Report Submitted Successfully!)</strong>
+
+          <!-- Printable / Downloadable Complaint Receipt -->
+          <div id="printableReceiptArea" class="receipt-box">
+            <div class="receipt-header">
+              <span class="receipt-title">🧾 स्वच्छ महाराजगंज — शिकायत रसीद (Complaint Receipt)</span>
+              <span class="ticket-pill" id="receiptTicketBadge">SMG-0000</span>
+            </div>
+            <div class="receipt-grid">
+              <div class="receipt-field"><strong>टिकट नंबर (Ticket ID):</strong> <span id="ticketId"></span></div>
+              <div class="receipt-field"><strong>दिनांक व समय (Date &amp; Time):</strong> <span id="receiptTimestamp"></span></div>
+              <div class="receipt-field"><strong>कचरे की श्रेणी (Category):</strong> <span id="receiptCategory"></span></div>
+              <div class="receipt-field"><strong>स्थान (Location):</strong> <span id="confirmedLoc"></span></div>
+              <div class="receipt-field"><strong>फोटो संलग्न (Photo):</strong> <span id="receiptPhotoStatus"></span></div>
+              <div class="receipt-field"><strong>स्थिति (Status):</strong> <span id="receiptStatus">सफाई टीम को भेजा गया (Dispatched)</span></div>
+            </div>
+            <div class="receipt-field" style="margin-top: 8px; font-size: 0.88rem;">
+              <strong>विवरण (Description):</strong> <span id="receiptDesc">-</span>
+            </div>
+          </div>
+
+          <div class="action-row no-print">
+            <button type="button" class="btn btn-secondary" onclick="printComplaintReceipt()">
+              <i class="fas fa-print"></i> रसीद प्रिंट करें (Print Receipt)
+            </button>
+            <button type="button" class="btn btn-outline" onclick="downloadComplaintReceipt()">
+              <i class="fas fa-download"></i> रसीद डाउनलोड करें (.TXT)
+            </button>
+            <button type="button" class="btn btn-reset" onclick="startNewReportFlow()">
+              <i class="fas fa-plus-circle"></i> नई शिकायत दर्ज करें (New Report)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Reports from Local Storage -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 style="margin-bottom:0;">💾 सहेजी गई शिकायतें (Saved Reports — Local Storage)</h2>
+          <button type="button" class="btn btn-reset" style="padding:7px 12px; font-size:0.82rem;" onclick="clearSavedReports()">
+            <i class="fas fa-trash-alt"></i> इतिहास साफ़ करें (Clear History)
+          </button>
+        </div>
+        <p style="margin-bottom:10px;">
+          आपकी दर्ज शिकायतें और फीडबैक इस ब्राउज़र के <strong>Local Storage</strong> में सुरक्षित रहते हैं।
+          <span class="en-sub">Your submitted reports and feedback remain saved in this browser's Local Storage across page reloads.</span>
+        </p>
+        <div id="savedReportsContainer" class="saved-reports-list">
+          <p style="font-size:0.88rem; color:#64748B; margin-bottom:0;">अभी तक कोई शिकायत सहेजी नहीं गई है (No reports saved yet).</p>
+        </div>
+      </div>
+
+      <!-- Step 2: Before & After Feedback -->
+      <div class="card">
+        <h2>⭐ सफाई से पहले और बाद का फीडबैक (Before &amp; After Feedback)</h2>
+        <p>
+          सफाई कर्मचारियों द्वारा सफाई करने के बाद, बताएं कि यह जगह <strong>पहले (Before)</strong> कैसी दिखती थी और <strong>अब (Now)</strong> कैसी है।
+          <span class="en-sub">Once the government cleaners have visited the spot, share how the area looked Before and how it looks Now.</span>
+        </p>
+
+        <div class="comparison-grid">
+          <div>
+            <label>पहले यह स्थान कैसा था? (How was the area BEFORE?)</label>
+            <select id="beforeCondition">
+              <option value="भारी कचरे का ढेर और बदबू (Heavy Garbage Pile)">भारी कचरे का ढेर और बदबू (Heavy Garbage Pile)</option>
+              <option value="भरा हुआ कूड़ेदान (Overflowing Dustbin)">भरा हुआ कूड़ेदान (Overflowing Dustbin)</option>
+              <option value="जाम नाली / प्लास्टिक कचरा (Blocked Drain)">जाम नाली / प्लास्टिक कचरा (Blocked Drain)</option>
+            </select>
+          </div>
+          <div>
+            <label>अब यह स्थान कैसा है? (How is the area NOW?)</label>
+            <select id="afterCondition">
+              <option value="पूरी तरह साफ और स्वच्छ (Completely Clean)">पूरी तरह साफ और स्वच्छ (Completely Clean)</option>
+              <option value="आंशिक रूप से साफ (Partially Cleaned)">आंशिक रूप से साफ (Partially Cleaned)</option>
+              <option value="अभी भी सफाई की ज़रूरत है (Still Needs Attention)">अभी भी सफाई की ज़रूरत है (Still Needs Attention)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>"सफाई के बाद" की फोटो चुनें (वैकल्पिक / Optional)</label>
+        <input type="file" id="afterGalleryInput" class="hidden-file-input" accept="image/*" onchange="previewImage(this, 'afterPreview', 'afterFileBadge')" />
+        <input type="file" id="afterCameraInput" class="hidden-file-input" accept="image/*" capture="environment" onchange="previewImage(this, 'afterPreview', 'afterFileBadge')" />
+
+        <div class="media-picker-group">
+          <button type="button" class="media-btn" onclick="openGalleryPicker('afterGalleryInput')">
+            <i class="fas fa-images"></i> गैलरी से चुनें (Gallery)
+          </button>
+          <button type="button" class="media-btn camera-btn" onclick="openCameraApp('afterCameraInput', 'afterPreview', 'afterFileBadge')">
+            <i class="fas fa-camera"></i> फोटो खींचें (Camera)
+          </button>
+        </div>
+        <div id="afterFileBadge" class="selected-file-badge"></div>
+        <img id="afterPreview" class="preview-img" alt="After cleaning preview" />
+
+        <label>आपके सुझाव / टिप्पणी (Your Feedback Remarks)</label>
+        <textarea id="feedbackText" rows="2" placeholder="सफाई कार्य के बारे में अपनी राय लिखें..."></textarea>
+
+        <div class="action-row">
+          <button type="button" class="btn" style="background: var(--secondary);" onclick="submitFeedback()">
+            <i class="fas fa-check"></i> फीडबैक भेजें (Submit Feedback)
+          </button>
+          <button type="button" class="btn btn-reset" onclick="resetFeedbackForm()">
+            <i class="fas fa-rotate-left"></i> फीडबैक रीसेट करें (Reset Feedback)
+          </button>
+        </div>
+
+        <div id="feedbackSuccess" class="alert-success">
+          <strong>🎉 आपके फीडबैक के लिए धन्यवाद! (Thank You for Your Feedback!)</strong><br/>
+          आपकी रिपोर्ट (<span id="fbSummary"></span>) स्वच्छ महाराजगंज पोर्टल में दर्ज कर ली गई है।
+        </div>
+      </div>
+
+      <!-- Emergency / Municipal Helpline Quick Card -->
+      <div class="card helpline-card">
+        <h2>🚨 आपातकालीन एवं नगर पालिका हेल्पलाइन (Emergency &amp; Municipal Helpline)</h2>
+        <p style="margin-bottom:8px;">
+          त्वरित सफाई सहायता, जलभराव या नागरिक सेवाओं के लिए नीचे दिए गए त्वरित संपर्क कार्ड का उपयोग करें।
+          <span class="en-sub">Quick reference card for sanitation support, drainage issues, and civic helplines.</span>
+        </p>
+
+        <div class="helpline-grid">
+          <div class="helpline-item">
+            <h4><i class="fas fa-broom" style="color:var(--sbm-green);"></i> स्वच्छता हेल्पलाइन (Swachh Helpline)</h4>
+            <a class="helpline-num" href="tel:1969"><i class="fas fa-phone-alt"></i> 1969 / 1100</a>
+            <p class="helpline-note">स्वच्छ भारत / नागरिक हेल्पलाइन (Citizen Sanitation Desk)</p>
+          </div>
+          <div class="helpline-item">
+            <h4><i class="fas fa-building-columns" style="color:var(--sbm-blue);"></i> नगर पालिका / कंट्रोल रूम</h4>
+            <a class="helpline-num" href="tel:112"><i class="fas fa-phone-alt"></i> 112 (Emergency / Civic)</a>
+            <p class="helpline-note">महाराजगंज स्थानीय प्रशासन व आपात सहायता (Maharajganj Local Desk)</p>
+          </div>
+          <div class="helpline-item">
+            <h4><i class="fas fa-headset" style="color:var(--sbm-saffron);"></i> जिला नियंत्रण कक्ष (District Control)</h4>
+            <a class="helpline-num" href="tel:1077"><i class="fas fa-phone-alt"></i> 1077</a>
+            <p class="helpline-note">जिला आपदा व नागरिक समन्वय कक्ष (District Control Room)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Live Camera Modal Fallback -->
+  <div id="cameraModal" class="camera-modal" role="dialog" aria-modal="true" aria-label="Camera Capture">
+    <div class="camera-box">
+      <h3 style="color: var(--sbm-blue); margin-bottom: 10px;">📷 कैमरा खोलें (Camera)</h3>
+      <video id="cameraVideo" autoplay playsinline></video>
+      <canvas id="cameraCanvas" style="display: none;"></canvas>
+      <div class="camera-actions">
+        <button type="button" class="btn" onclick="captureLivePhoto()">फोटो क्लिक करें (Capture)</button>
+        <button type="button" class="btn" style="background: #64748B;" onclick="closeLiveCamera()">बंद करें (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM-RIGHT CORNER "NEXT" BUTTON -->
+  <button id="nextBtn" class="next-corner-btn" onclick="goToReport()">आगे बढ़ें (Next) ➔</button>
+
+  <script>
+    const STORAGE_KEYS = {
+      REPORTS: 'swachh_maharajganj_reports_v1',
+      FEEDBACKS: 'swachh_maharajganj_feedbacks_v1',
+      DRAFT: 'swachh_maharajganj_draft_v1',
+      SESSION: 'swachh_maharajganj_session_v1'
+    };
+
+    let activeCameraTarget = { previewId: null, badgeId: null };
+    let activeCameraStream = null;
+    let latestReceiptData = null;
+
+    // Hide splash screen after 2.5 seconds & restore saved data
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        if (splash) splash.classList.add('fade-out');
+      }, 2500);
+
+      restoreSessionAndDraft();
+      renderSavedReports();
+      attachDraftListeners();
+    });
+
+    function switchTab(method, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.login-method').forEach(m => m.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + method).classList.add('active');
+    }
+
+    function setActiveNav(navId) {
+      document.querySelectorAll('.nav-pill').forEach(pill => pill.classList.remove('active'));
+      if (navId) {
+        const activePill = document.getElementById(navId);
+        if (activePill) activePill.classList.add('active');
+      }
+    }
+
+    function handleLogin(method) {
+      let userIdentifier = method;
+      if (method === 'Gmail') {
+        const email = document.getElementById('gmailInput').value.trim();
+        if (!email || !email.includes('@')) {
+          alert('कृपया सही जीमेल पता दर्ज करें (Please enter a valid Gmail address).');
+          return;
+        }
+        userIdentifier = email;
+      } else if (method === 'Phone') {
+        const phone = document.getElementById('phoneInput').value.trim();
+        if (phone.length < 10) {
+          alert('कृपया 10-अंकों का सही मोबाइल नंबर दर्ज करें (Please enter a valid 10-digit phone number).');
+          return;
+        }
+        userIdentifier = phone;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+          loggedIn: true,
+          method,
+          user: userIdentifier,
+          timestamp: new Date().toISOString()
+        }));
+      } catch (e) {}
+
+      document.getElementById('topNav').style.display = 'flex';
+      document.getElementById('logoutBtn').style.display = 'block';
+      goToHome();
+    }
+
+    function restoreSessionAndDraft() {
+      try {
+        const sessionRaw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (sessionRaw) {
+          const session = JSON.parse(sessionRaw);
+          if (session && session.loggedIn) {
+            document.getElementById('topNav').style.display = 'flex';
+            document.getElementById('logoutBtn').style.display = 'block';
+            goToHome();
+          }
+        }
+
+        const draftRaw = localStorage.getItem(STORAGE_KEYS.DRAFT);
+        if (draftRaw) {
+          const draft = JSON.parse(draftRaw);
+          if (draft.category) document.getElementById('wasteCategorySelect').value = draft.category;
+          if (draft.location) document.getElementById('locationInput').value = draft.location;
+          if (draft.description) document.getElementById('descInput').value = draft.description;
+          if (draft.beforeCondition) document.getElementById('beforeCondition').value = draft.beforeCondition;
+          if (draft.afterCondition) document.getElementById('afterCondition').value = draft.afterCondition;
+          if (draft.feedbackText) document.getElementById('feedbackText').value = draft.feedbackText;
+        }
+      } catch (e) {}
+    }
+
+    function saveDraftToStorage() {
+      try {
+        const draft = {
+          category: document.getElementById('wasteCategorySelect').value,
+          location: document.getElementById('locationInput').value,
+          description: document.getElementById('descInput').value,
+          beforeCondition: document.getElementById('beforeCondition').value,
+          afterCondition: document.getElementById('afterCondition').value,
+          feedbackText: document.getElementById('feedbackText').value
+        };
+        localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function attachDraftListeners() {
+      ['wasteCategorySelect', 'locationInput', 'descInput', 'beforeCondition', 'afterCondition', 'feedbackText']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', saveDraftToStorage);
+            el.addEventListener('change', saveDraftToStorage);
+          }
+        });
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function goToHome() {
+      showScreen('homeScreen');
+      setActiveNav('nav-home');
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function goToAbout() {
+      showScreen('aboutScreen');
+      setActiveNav('nav-about');
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function goToGuidelines() {
+      showScreen('guidelinesScreen');
+      setActiveNav('nav-guidelines');
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function goToReport() {
+      showScreen('reportScreen');
+      setActiveNav(null);
+      document.getElementById('nextBtn').style.display = 'none';
+      renderSavedReports();
+    }
+
+    function logout() {
+      closeLiveCamera();
+      try {
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+      } catch (e) {}
+      showScreen('loginScreen');
+      document.getElementById('topNav').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+
+    function openGalleryPicker(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    }
+
+    async function openCameraApp(cameraInputId, previewId, badgeId) {
+      activeCameraTarget = { previewId, badgeId };
+      const cameraInput = document.getElementById(cameraInputId);
+      const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      if (isMobileDevice && cameraInput) {
+        cameraInput.click();
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          activeCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' } },
+            audio: false
+          });
+          const video = document.getElementById('cameraVideo');
+          video.srcObject = activeCameraStream;
+          document.getElementById('cameraModal').classList.add('active');
+        } catch (err) {
+          if (cameraInput) cameraInput.click();
+        }
+      } else if (cameraInput) {
+        cameraInput.click();
+      }
+    }
+
+    function captureLivePhoto() {
+      const video = document.getElementById('cameraVideo');
+      const canvas = document.getElementById('cameraCanvas');
+      if (!video.videoWidth || !video.videoHeight) return;
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      const preview = document.getElementById(activeCameraTarget.previewId);
+      const badge = document.getElementById(activeCameraTarget.badgeId);
+
+      if (preview) {
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+      }
+      if (badge) {
+        badge.innerHTML = `<i class="fas fa-check-circle"></i> फोटो खींची गई (Captured): camera_photo.jpg`;
+        badge.style.display = 'block';
+      }
+      closeLiveCamera();
+    }
+
+    function closeLiveCamera() {
+      if (activeCameraStream) {
+        activeCameraStream.getTracks().forEach(track => track.stop());
+        activeCameraStream = null;
+      }
+      const video = document.getElementById('cameraVideo');
+      if (video) video.srcObject = null;
+      const modal = document.getElementById('cameraModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function previewImage(input, previewId, badgeId) {
+      const preview = document.getElementById(previewId);
+      const badge = document.getElementById(badgeId);
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (badge) {
+          badge.innerHTML = `<i class="fas fa-check-circle"></i> फोटो चुनी गई (Selected): ${file.name}`;
+          badge.style.display = 'block';
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function detectGPS() {
+      const locInput = document.getElementById('locationInput');
+      if (navigator.geolocation) {
+        locInput.value = 'GPS लोकेशन प्राप्त की जा रही है (Fetching GPS)...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(4);
+            const lon = pos.coords.longitude.toFixed(4);
+            locInput.value = `महाराजगंज सेक्टर / Maharajganj Sector (Lat: ${lat}, Lon: ${lon})`;
+            saveDraftToStorage();
+          },
+          () => {
+            locInput.value = 'वार्ड नं. 12, बस स्टैंड के पास, महाराजगंज, उत्तर प्रदेश';
+            saveDraftToStorage();
+          }
+        );
+      } else {
+        locInput.value = 'वार्ड नं. 12, बस स्टैंड के पास, महाराजगंज, उत्तर प्रदेश';
+        saveDraftToStorage();
+      }
+    }
+
+    function getStoredReports() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.REPORTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReportToStorage(reportObj) {
+      try {
+        const list = getStoredReports();
+        list.unshift(reportObj);
+        localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(list.slice(0, 25)));
+      } catch (e) {}
+    }
+
+    function submitReport() {
+      const loc = document.getElementById('locationInput').value.trim();
+      if (!loc) {
+        alert('कृपया गंदे स्थान का पता लिखें या Auto GPS दबाएं (Please enter or detect the location).');
+        return;
+      }
+
+      const category = document.getElementById('wasteCategorySelect').value;
+      const desc = document.getElementById('descInput').value.trim() || 'विवरण नहीं दिया गया (No extra description)';
+      const badgeText = document.getElementById('dirtyFileBadge').innerText.trim();
+      const hasPhoto = badgeText.length > 0 ? badgeText : 'कोई फोटो संलग्न नहीं (No photo attached)';
+      const randomTicket = 'SMG-' + Math.floor(1000 + Math.random() * 9000);
+      const timestamp = new Date().toLocaleString('hi-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      const receiptObj = {
+        ticketId: randomTicket,
+        timestamp,
+        category,
+        location: loc,
+        description: desc,
+        photoStatus: hasPhoto,
+        status: 'सरकारी सफाई टीम को भेजा गया (Dispatched)'
+      };
+
+      latestReceiptData = receiptObj;
+      saveReportToStorage(receiptObj);
+      renderSavedReports();
+
+      document.getElementById('ticketId').innerText = receiptObj.ticketId;
+      document.getElementById('receiptTicketBadge').innerText = receiptObj.ticketId;
+      document.getElementById('receiptTimestamp').innerText = receiptObj.timestamp;
+      document.getElementById('receiptCategory').innerText = receiptObj.category;
+      document.getElementById('confirmedLoc').innerText = receiptObj.location;
+      document.getElementById('receiptDesc').innerText = receiptObj.description;
+      document.getElementById('receiptPhotoStatus').innerText = receiptObj.photoStatus;
+      document.getElementById('reportSuccess').style.display = 'block';
+    }
+
+    function renderSavedReports() {
+      const container = document.getElementById('savedReportsContainer');
+      if (!container) return;
+      const reports = getStoredReports();
+
+      if (!reports.length) {
+        container.innerHTML = '<p style="font-size:0.88rem; color:#64748B; margin-bottom:0;">अभी तक कोई शिकायत सहेजी नहीं गई है (No reports saved yet).</p>';
+        return;
+      }
+
+      container.innerHTML = reports.map(r => `
+        <div class="saved-item">
+          <div class="saved-item-top">
+            <span class="ticket-pill">${escapeHtml(r.ticketId)}</span>
+            <span class="category-pill">${escapeHtml(r.category)}</span>
+          </div>
+          <div style="margin-bottom:4px;"><strong>स्थान (Location):</strong> ${escapeHtml(r.location)}</div>
+          <div style="font-size:0.84rem; color:#475569;">
+            <strong>समय:</strong> ${escapeHtml(r.timestamp)} • <strong>स्थिति:</strong> ${escapeHtml(r.status)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearSavedReports() {
+      if (!confirm('क्या आप सभी सहेजी गई शिकायतों का इतिहास हटाना चाहते हैं? (Clear all saved reports?)')) return;
+      try {
+        localStorage.removeItem(STORAGE_KEYS.REPORTS);
+      } catch (e) {}
+      renderSavedReports();
+    }
+
+    function printComplaintReceipt() {
+      if (!latestReceiptData) {
+        alert('कृपया पहले एक शिकायत दर्ज करें (Please submit a report first).');
+        return;
+      }
+      window.print();
+    }
+
+    function downloadComplaintReceipt() {
+      if (!latestReceiptData) {
+        alert('कृपया पहले एक शिकायत दर्ज करें (Please submit a report first).');
+        return;
+      }
+
+      const d = latestReceiptData;
+      const lines = [
+        '====================================================',
+        'स्वच्छ महाराजगंज | SWACHH MAHARAJGANJ - COMPLAINT RECEIPT',
+        '====================================================',
+        `Ticket ID     : ${d.ticketId}`,
+        `Date & Time   : ${d.timestamp}`,
+        `Waste Category: ${d.category}`,
+        `Location      : ${d.location}`,
+        `Description   : ${d.description}`,
+        `Photo Status  : ${d.photoStatus}`,
+        `Status        : ${d.status}`,
+        '====================================================',
+        'Helplines: Swachh 1969/1100 | Emergency 112 | Control 1077'
+      ].join('\n');
+
+      const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${d.ticketId}-receipt.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetReportForm() {
+      document.getElementById('dirtyGalleryInput').value = '';
+      document.getElementById('dirtyCameraInput').value = '';
+      document.getElementById('dirtyPreview').src = '';
+      document.getElementById('dirtyPreview').style.display = 'none';
+      document.getElementById('dirtyFileBadge').innerText = '';
+      document.getElementById('dirtyFileBadge').style.display = 'none';
+      document.getElementById('wasteCategorySelect').selectedIndex = 0;
+      document.getElementById('locationInput').value = '';
+      document.getElementById('descInput').value = '';
+      saveDraftToStorage();
+    }
+
+    function startNewReportFlow() {
+      resetReportForm();
+      document.getElementById('reportSuccess').style.display = 'none';
+      latestReceiptData = null;
+      document.getElementById('locationInput').focus();
+    }
+
+    function submitFeedback() {
+      const before = document.getElementById('beforeCondition').value;
+      const after = document.getElementById('afterCondition').value;
+      const remarks = document.getElementById('feedbackText').value.trim();
+      const summaryText = `पहले (Before): ${before} ➔ अब (Now): ${after}`;
+      document.getElementById('fbSummary').innerText = summaryText;
+      document.getElementById('feedbackSuccess').style.display = 'block';
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.FEEDBACKS) || '[]');
+        existing.unshift({
+          before,
+          after,
+          remarks,
+          timestamp: new Date().toLocaleString('hi-IN')
+        });
+        localStorage.setItem(STORAGE_KEYS.FEEDBACKS, JSON.stringify(existing.slice(0, 20)));
+      } catch (e) {}
+    }
+
+    function resetFeedbackForm() {
+      document.getElementById('beforeCondition').selectedIndex = 0;
+      document.getElementById('afterCondition').selectedIndex = 0;
+      document.getElementById('afterGalleryInput').value = '';
+      document.getElementById('afterCameraInput').value = '';
+      document.getElementById('afterPreview').src = '';
+      document.getElementById('afterPreview').style.display = 'none';
+      document.getElementById('afterFileBadge').innerText = '';
+      document.getElementById('afterFileBadge').style.display = 'none';
+      document.getElementById('feedbackText').value = '';
+      document.getElementById('feedbackSuccess').style.display = 'none';
+      saveDraftToStorage();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
